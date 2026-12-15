@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://d30yxn2sp58lg"]
+
+[ext_resource type="Script" uid="uid://b8m0ayvakfa0y" path="res://scripts/level.gd" id="1_2q6dc"]
+
+[node name="Node2D" type="Node2D" unique_id=883859938]
+position = Vector2(125, 40)
+script = ExtResource("1_2q6dc")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=2131326501]
+offset_right = 1920.0
+offset_bottom = 1000.0
+
+[node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=1251677792]
+layout_mode = 2
+theme_override_constants/h_separation = 17
+theme_override_constants/v_separation = 17
+columns = 15
