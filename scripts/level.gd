@@ -8,3 +8,7 @@ func _ready() -> void:
 		var button = button_scene.instantiate()
 		grid.add_child(button)
 		button.setup(i)
+
+
+func _on_back_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")

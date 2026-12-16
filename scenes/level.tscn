@@ -3,15 +3,25 @@
 [ext_resource type="Script" uid="uid://b8m0ayvakfa0y" path="res://scripts/level.gd" id="1_2q6dc"]
 
 [node name="Node2D" type="Node2D" unique_id=883859938]
-position = Vector2(125, 40)
 script = ExtResource("1_2q6dc")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=2131326501]
-offset_right = 1920.0
-offset_bottom = 1000.0
+offset_left = 125.0
+offset_top = 40.0
+offset_right = 2045.0
+offset_bottom = 1040.0
 
 [node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=1251677792]
 layout_mode = 2
 theme_override_constants/h_separation = 17
 theme_override_constants/v_separation = 17
 columns = 15
+
+[node name="BackButton" type="Button" parent="." unique_id=1573275075]
+offset_left = 7.0
+offset_top = 9.0
+offset_right = 86.0
+offset_bottom = 58.0
+text = "Back"
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_pressed"]
