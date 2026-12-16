@@ -5,12 +5,21 @@ extends Node2D
 var left = 0
 var right = 0
 var winner = 0
-
+var points = 0
+var maxPoints:int
 func _ready() -> void:
+	if Global.level < 10:
+		maxPoints = 2
+	else:
+		maxPoints = 3
+	$SubLevelDisplay.update(points, maxPoints)
 	changeGame(false)
 	changeButtons(false)
-	startGame()
+	$ButtonStart.visible = true
 	
+func _on_start() -> void:
+	$ButtonStart.visible = false
+	startGame()
 
 func startGame():
 	changeButtons(false)
@@ -37,7 +46,7 @@ func _process(_delta: float) -> void:
 
 func swing(input:int, speed:int):
 	armL.swing_arm(input, speed)
-	armR.swing_arm(-input, speed)
+	await armR.swing_arm(-input, speed)
 
 func swingBack(input:int, speed:int):
 	armL.swing_arm(input, speed)
@@ -62,7 +71,7 @@ func changeButtons(input:bool):
 
 func pickWinner():
 	var result = true
-	if Global.level > 1:
+	if Global.level > 10:
 		if randi_range(1,2) == 1:
 			result = false
 	if result == true:
@@ -76,6 +85,7 @@ func pickWinner():
 			winner = 0
 	else:
 		winner = 0
+		
 		return
 		
 
@@ -83,20 +93,35 @@ func pickWinner():
 
 func _on_button_win_pressed() -> void:
 	if winner == -1:
-		print("you win")
+		win()
 	else:
-		print("you lose")
-
+		lose()
 
 func _on_button_draw_pressed() -> void:
 	if winner == 0:
 		startGame()
 	else:
-		print("you lose")
+		lose()
 
 
 func _on_button_lose_pressed() -> void:
 	if winner == 1:
-		print("you win")
+		win()
 	else:
-		print("you lose")
+		lose()
+		
+func win():
+	points += 1
+	if points == maxPoints:
+		level_up()
+	else:
+		$SubLevelDisplay.update(points, maxPoints)
+		startGame()
+func lose():
+	points = 0
+	$SubLevelDisplay.update(points, maxPoints)
+	startGame()
+func level_up():
+	Global.level += 1
+	print(Global.level)
+	get_tree().reload_current_scene()

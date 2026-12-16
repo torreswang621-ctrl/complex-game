@@ -1,6 +1,6 @@
 extends Node
-var level = 0
-var maxLevel = 0
+var level = 1
+var maxLevel = 1
 
 func _ready() -> void:
 	pass

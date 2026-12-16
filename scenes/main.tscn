@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://cqim21rw75f4t" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="Texture2D" uid="uid://db1ggocsi2aid" path="res://icon.svg" id="2_sugp2"]
 [ext_resource type="Texture2D" uid="uid://dlyvluuwatw8x" path="res://assets/Rock.png" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://cuc5hp6kke42o" path="res://scenes/level_display.gd" id="5_tefeu"]
+[ext_resource type="Script" uid="uid://dkooa4psc4clh" path="res://scenes/sub_level_display.gd" id="6_o6xl0"]
 
 [node name="Node2D" type="Node2D" unique_id=952259151]
 script = ExtResource("1_sugp2")
@@ -34,6 +36,28 @@ texture = ExtResource("2_sugp2")
 position = Vector2(0, -675)
 texture = ExtResource("4_jyhfs")
 
+[node name="LevelDisplay" type="Label" parent="." unique_id=1006932121]
+offset_left = 3.0
+offset_right = 111.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 50
+text = "Level: 1"
+script = ExtResource("5_tefeu")
+
+[node name="SubLevelDisplay" type="Label" parent="." unique_id=1387406795]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 1724.0
+offset_top = 3.0
+offset_right = 1905.0
+offset_bottom = 72.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 50
+text = "Level: 1"
+horizontal_alignment = 2
+script = ExtResource("6_o6xl0")
+
 [node name="ShootText" type="Label" parent="." unique_id=1488351940]
 offset_left = 128.0
 offset_top = 64.0
@@ -43,6 +67,14 @@ theme_override_font_sizes/font_size = 300
 text = "Rock"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ButtonStart" type="Button" parent="." unique_id=62018078]
+offset_left = 685.0
+offset_top = 858.0
+offset_right = 1221.0
+offset_bottom = 994.0
+theme_override_font_sizes/font_size = 50
+text = "Start"
 
 [node name="ButtonWin" type="Button" parent="." unique_id=531997377]
 offset_left = 103.0
@@ -68,6 +100,7 @@ offset_bottom = 988.0
 theme_override_font_sizes/font_size = 50
 text = "Declare Winner"
 
+[connection signal="pressed" from="ButtonStart" to="." method="_on_start"]
 [connection signal="pressed" from="ButtonWin" to="." method="_on_button_win_pressed"]
 [connection signal="pressed" from="ButtonDraw" to="." method="_on_button_draw_pressed"]
 [connection signal="pressed" from="ButtonLose" to="." method="_on_button_lose_pressed"]

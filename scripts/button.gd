@@ -7,6 +7,8 @@ func _ready() -> void:
 func setup(input:int):
 	levelNum = input
 	text = str(levelNum)
+	if input > Global.maxLevel:
+		disabled = true
 
 func _pressed() -> void:
 	Global.level = levelNum
