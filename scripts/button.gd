@@ -13,6 +13,4 @@ func setup(input:int):
 
 func _pressed() -> void:
 	Global.level = levelNum
-	print("Button pressed!")
-	print(get_parent().get_parent().get_parent())
 	get_parent().get_parent().get_parent().start()

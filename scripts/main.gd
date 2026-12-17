@@ -15,9 +15,9 @@ func _ready() -> void:
 	$ButtonRestart.visible = false
 	$ButtonContinue.visible = false
 	if Global.level < 10:
-		maxPoints = 2
-	else:
 		maxPoints = 3
+	else:
+		maxPoints = 4
 	$SubLevelDisplay.update(points, maxPoints)
 	changeGame(false)
 	changeButtons(false)
@@ -108,31 +108,30 @@ func pickWinner():
 		if error in [1,2]:
 			winner = [-1, 1].pick_random()
 			left = randi_range(1,3)
-			right = left + winner
+			right = left - winner
 			if right == 0:
 				right = 3
 			if right == 4:
 				right = 1
 		return
 	return
-
+func _on_button_menu_pressed() -> void:
+	await fadeScreen.fade(1,2)
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")
 func _on_button_continue_pressed() -> void:
 	$ButtonContinue.visible = false
 	if points == maxPoints:
 		level_up()
 	else:
 		startGame()
-
 func _on_button_restart_pressed() -> void:
-	fadeScreen.fade(1, 2)
+	await fadeScreen.fade(1, 2)
 	get_tree().reload_current_scene()
-
 func _on_button_win_pressed() -> void:
 	if winner == -1:
 		win()
 	else:
 		lose()
-
 func _on_button_draw_pressed() -> void:
 	if winner == 0:
 		Text.text = "Continuing..."
@@ -140,14 +139,12 @@ func _on_button_draw_pressed() -> void:
 		startGame()
 	else:
 		lose()
-
-
 func _on_button_lose_pressed() -> void:
 	if winner == 1:
 		win()
 	else:
 		lose()
-		
+
 func win():
 	points += 1
 	$SubLevelDisplay.update(points, maxPoints)
@@ -163,7 +160,7 @@ func lose():
 
 func level_up():
 	Global.level += 1
-	Text.text = "Level Up!"
+	Text.text = "Level Up!\nNext Level: " + str(Global.level)
 	await get_tree().create_timer(1.0).timeout
 	await fadeScreen.fade(1,2)
 	get_tree().change_scene_to_file("res://scenes/cutscene.tscn")
@@ -175,6 +172,9 @@ func reset() -> void:
 	await swing(0, 3)
 
 func findWinner() -> bool:
+	if points == 0:
+		error = Global.level-1
+		return false
 	error = 0
 	if Global.level < 2:
 		return true
@@ -196,9 +196,9 @@ func findReason() -> String:
 		reason = "fair and square."
 
 	if winner == 1:
-		winnerText = "Player 1 won "
-	elif winner == -1:
 		winnerText = "Player 2 won "
+	elif winner == -1:
+		winnerText = "Player 1 won "
 	else:
 		return "There was no clear winner."
 	return winnerText + reason

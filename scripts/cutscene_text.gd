@@ -56,6 +56,12 @@ func prepare():
 		"Declare the other person the winner.",
 		"Good luck!"
 		]
+	elif Global.level == 3:
+		dialogue = [
+		"Now adding on, if a person changes their hand state after shooting, they lose the point as well.",
+		"Declare the other person the winner.",
+		"Good luck!"
+		]
 	else:
 		get_tree().change_scene_to_file("res://scenes/main.tscn")
 		return

@@ -68,6 +68,37 @@ theme_override_font_sizes/font_size = 100
 text = "Rock"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Player1Name" type="Label" parent="." unique_id=350124833]
+offset_left = 61.0
+offset_top = 726.0
+offset_right = 260.0
+offset_bottom = 847.0
+theme_override_font_sizes/font_size = 40
+text = "Player 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Player1Name2" type="Label" parent="." unique_id=177774660]
+offset_left = 1645.0
+offset_top = 738.0
+offset_right = 1844.0
+offset_bottom = 859.0
+theme_override_font_sizes/font_size = 40
+text = "Player 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ButtonMenu" type="Button" parent="." unique_id=1858432627]
+offset_left = 779.0
+offset_top = 12.0
+offset_right = 1127.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 50
+text = "Menu"
 
 [node name="ButtonStart" type="Button" parent="." unique_id=62018078]
 offset_left = 685.0
@@ -125,6 +156,7 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 script = ExtResource("7_o6xl0")
 
+[connection signal="pressed" from="ButtonMenu" to="." method="_on_button_menu_pressed"]
 [connection signal="pressed" from="ButtonStart" to="." method="_on_start"]
 [connection signal="pressed" from="ButtonRestart" to="." method="_on_button_restart_pressed"]
 [connection signal="pressed" from="ButtonContinue" to="." method="_on_button_continue_pressed"]
