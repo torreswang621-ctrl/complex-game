@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://mdh2sbhd2k5w"]
+
+[ext_resource type="Script" uid="uid://65etgbhw2njr" path="res://cutscene.gd" id="1_edmg7"]
+[ext_resource type="Script" uid="uid://bin3wvdcwsaw5" path="res://scenes/cutscene_text.gd" id="2_a320b"]
+[ext_resource type="Script" uid="uid://xtpf3olkgm0v" path="res://scenes/fade.gd" id="3_0sipp"]
+
+[node name="Control" type="Control" unique_id=622711822]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_edmg7")
+
+[node name="Box" type="Panel" parent="." unique_id=1807158958]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 350.0
+
+[node name="Information" type="RichTextLabel" parent="Box" unique_id=1778804638]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 23.0
+offset_right = 1892.0
+offset_bottom = 336.0
+theme_override_font_sizes/normal_font_size = 60
+script = ExtResource("2_a320b")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=647609604]
+z_index = 4
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 1)
+script = ExtResource("3_0sipp")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1296128947]
+z_index = -1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

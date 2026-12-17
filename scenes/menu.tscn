@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b4ia5ap20wey6"]
 
 [ext_resource type="Script" uid="uid://boikcnx2h68g4" path="res://scripts/menu.gd" id="1_yqeox"]
+[ext_resource type="Script" uid="uid://xtpf3olkgm0v" path="res://scenes/fade.gd" id="2_vjb58"]
 
 [node name="Node2D" type="Node2D" unique_id=1697610060]
 script = ExtResource("1_yqeox")
@@ -28,6 +29,14 @@ theme_override_font_sizes/font_size = 180
 text = "A Game That Grows in Complexity"
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1012728681]
+z_index = 4
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("2_vjb58")
 
 [connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Levels" to="." method="_on_levels_pressed"]

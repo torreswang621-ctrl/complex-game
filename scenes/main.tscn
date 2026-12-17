@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dlyvluuwatw8x" path="res://assets/Rock.png" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://cuc5hp6kke42o" path="res://scenes/level_display.gd" id="5_tefeu"]
 [ext_resource type="Script" uid="uid://dkooa4psc4clh" path="res://scenes/sub_level_display.gd" id="6_o6xl0"]
+[ext_resource type="Script" uid="uid://xtpf3olkgm0v" path="res://scenes/fade.gd" id="7_o6xl0"]
 
 [node name="Node2D" type="Node2D" unique_id=952259151]
 script = ExtResource("1_sugp2")
@@ -99,6 +100,14 @@ offset_right = 1797.0
 offset_bottom = 988.0
 theme_override_font_sizes/font_size = 50
 text = "Declare Winner"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=226581787]
+z_index = 4
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("7_o6xl0")
 
 [connection signal="pressed" from="ButtonStart" to="." method="_on_start"]
 [connection signal="pressed" from="ButtonWin" to="." method="_on_button_win_pressed"]

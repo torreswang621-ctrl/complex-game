@@ -1,8 +1,8 @@
 extends Node2D
-
+@onready var fadeScreen = $ColorRect
 
 func _ready() -> void:
-	pass 
+	await fadeScreen.fade(0,1)
 
 func _process(_delta: float) -> void:
 	pass
@@ -10,7 +10,8 @@ func _process(_delta: float) -> void:
 
 func _on_start_pressed() -> void:
 	Global.level = 1
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	await fadeScreen.fade(1,2)
+	get_tree().change_scene_to_file("res://scenes/cutscene.tscn")
 
 
 func _on_levels_pressed() -> void:

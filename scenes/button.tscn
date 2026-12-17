@@ -5,6 +5,7 @@
 [node name="Button" type="Button" unique_id=1134317893]
 offset_right = 200.0
 offset_bottom = 100.0
+mouse_filter = 2
 theme_override_font_sizes/font_size = 50
 text = "1"
 script = ExtResource("1_mi6dp")

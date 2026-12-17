@@ -8,8 +8,11 @@ func setup(input:int):
 	levelNum = input
 	text = str(levelNum)
 	if input > Global.maxLevel:
-		disabled = true
+		#disabled = true
+		pass
 
 func _pressed() -> void:
 	Global.level = levelNum
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	print("Button pressed!")
+	print(get_parent().get_parent().get_parent())
+	get_parent().get_parent().get_parent().start()

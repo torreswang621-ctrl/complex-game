@@ -2,10 +2,12 @@ extends Node2D
 @onready var armL = $LeftArmPivot
 @onready var armR = $RightArmPivot
 @onready var Text = $ShootText
+@onready var fadeScreen = $ColorRect
 var left = 0
 var right = 0
 var winner = 0
 var points = 0
+var error = 0
 var maxPoints:int
 func _ready() -> void:
 	if Global.level < 10:
@@ -16,7 +18,8 @@ func _ready() -> void:
 	changeGame(false)
 	changeButtons(false)
 	$ButtonStart.visible = true
-	
+	await fadeScreen.fade(0,2)
+
 func _on_start() -> void:
 	$ButtonStart.visible = false
 	startGame()
@@ -32,9 +35,30 @@ func startGame():
 	await prep("Paper")
 	await prep("Scissors")
 	Text.text = "SHOOT!"
+	if error == 1:
+		if winner == 1:
+			armR.change(right)
+		else:
+			armL.change(left)
+	elif error == 2:
+		if winner == 1:
+			var newLeft = left + 1
+			if newLeft == 4:
+				newLeft = 1
+			armL.change(newLeft)
+			armR.change(right)
+		else:
+			var newRight = right + 1
+			if newRight == 4:
+				newRight = 1
+			armL.change(left)
+			armL.change(newRight)
+	else:
+		armL.change(left)
+		armR.change(right)
+	await swing(80, 7)
 	armL.change(left)
 	armR.change(right)
-	swing(80, 7)
 	await get_tree().create_timer(1.0).timeout
 	Text.text = "Who Won?"
 	changeButtons(true)
@@ -70,10 +94,7 @@ func changeButtons(input:bool):
 	$ButtonLose.visible = input
 
 func pickWinner():
-	var result = true
-	if Global.level > 10:
-		if randi_range(1,2) == 1:
-			result = false
+	var result = findWinner()
 	if result == true:
 		left = randi_range(1,3)
 		right = randi_range(1,3)
@@ -84,11 +105,16 @@ func pickWinner():
 		else:
 			winner = 0
 	else:
-		winner = 0
-		
+		if result in [1,2]:
+			winner = [-1, 1].pick_random()
+			left = randi_range(1,3)
+			right = left + winner
+			if right == 0:
+				right = 3
+			if right == 4:
+				right = 1
 		return
-		
-
+	return
 
 
 func _on_button_win_pressed() -> void:
@@ -123,5 +149,14 @@ func lose():
 	startGame()
 func level_up():
 	Global.level += 1
-	print(Global.level)
-	get_tree().reload_current_scene()
+	await fadeScreen.fade(1,2)
+	get_tree().change_scene_to_file("res://scenes/cutscene.tscn")
+
+func findWinner() -> bool:
+	error = 0
+	if Global.level < 2:
+		return true
+	if randi_range(1, 2) == 1:
+		return true
+	error = randi_range(1, Global.level - 1)
+	return false
