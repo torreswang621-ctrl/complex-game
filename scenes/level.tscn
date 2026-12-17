@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d30yxn2sp58lg"]
 
 [ext_resource type="Script" uid="uid://b8m0ayvakfa0y" path="res://scripts/level.gd" id="1_2q6dc"]
-[ext_resource type="Script" uid="uid://xtpf3olkgm0v" path="res://scenes/fade.gd" id="2_w7c3h"]
+[ext_resource type="Script" uid="uid://xtpf3olkgm0v" path="res://scripts/fade.gd" id="2_w7c3h"]
 
 [node name="Node2D" type="Node2D" unique_id=883859938]
 script = ExtResource("1_2q6dc")

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://mdh2sbhd2k5w"]
 
 [ext_resource type="Script" uid="uid://65etgbhw2njr" path="res://cutscene.gd" id="1_edmg7"]
-[ext_resource type="Script" uid="uid://bin3wvdcwsaw5" path="res://scenes/cutscene_text.gd" id="2_a320b"]
-[ext_resource type="Script" uid="uid://xtpf3olkgm0v" path="res://scenes/fade.gd" id="3_0sipp"]
+[ext_resource type="Script" uid="uid://bin3wvdcwsaw5" path="res://scripts/cutscene_text.gd" id="2_a320b"]
+[ext_resource type="Script" uid="uid://xtpf3olkgm0v" path="res://scripts/fade.gd" id="3_0sipp"]
 
 [node name="Control" type="Control" unique_id=622711822]
 layout_mode = 3

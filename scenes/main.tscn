@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://c5450be78t83g"]
 
-[ext_resource type="Script" uid="uid://d18pwotx6ox86" path="res://scenes/arm_pivot.gd" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://d18pwotx6ox86" path="res://scripts/arm_pivot.gd" id="1_0wfyh"]
 [ext_resource type="Script" uid="uid://cqim21rw75f4t" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="Texture2D" uid="uid://db1ggocsi2aid" path="res://icon.svg" id="2_sugp2"]
 [ext_resource type="Texture2D" uid="uid://dlyvluuwatw8x" path="res://assets/Rock.png" id="4_jyhfs"]
-[ext_resource type="Script" uid="uid://cuc5hp6kke42o" path="res://scenes/level_display.gd" id="5_tefeu"]
-[ext_resource type="Script" uid="uid://dkooa4psc4clh" path="res://scenes/sub_level_display.gd" id="6_o6xl0"]
-[ext_resource type="Script" uid="uid://xtpf3olkgm0v" path="res://scenes/fade.gd" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://cuc5hp6kke42o" path="res://scripts/level_display.gd" id="5_tefeu"]
+[ext_resource type="Script" uid="uid://dkooa4psc4clh" path="res://scripts/sub_level_display.gd" id="6_o6xl0"]
+[ext_resource type="Script" uid="uid://xtpf3olkgm0v" path="res://scripts/fade.gd" id="7_o6xl0"]
 
 [node name="Node2D" type="Node2D" unique_id=952259151]
 script = ExtResource("1_sugp2")

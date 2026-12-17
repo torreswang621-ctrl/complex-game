@@ -25,10 +25,6 @@ func _on_start() -> void:
 	startGame()
 
 func startGame():
-	changeButtons(false)
-	armL.change(0)
-	armR.change(0)
-	await swing(0, 7)
 	pickWinner()
 	changeGame(true)
 	await prep("Rock")
@@ -52,7 +48,7 @@ func startGame():
 			if newRight == 4:
 				newRight = 1
 			armL.change(left)
-			armL.change(newRight)
+			armR.change(newRight)
 	else:
 		armL.change(left)
 		armR.change(right)
@@ -151,6 +147,12 @@ func level_up():
 	Global.level += 1
 	await fadeScreen.fade(1,2)
 	get_tree().change_scene_to_file("res://scenes/cutscene.tscn")
+
+func reset() -> void:
+	changeButtons(false)
+	armL.change(0)
+	armR.change(0)
+	await swing(0, 7)
 
 func findWinner() -> bool:
 	error = 0
