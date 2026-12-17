@@ -10,6 +10,10 @@ var points = 0
 var error = 0
 var maxPoints:int
 func _ready() -> void:
+	armL.change(0)
+	armR.change(0)
+	$ButtonRestart.visible = false
+	$ButtonContinue.visible = false
 	if Global.level < 10:
 		maxPoints = 2
 	else:
@@ -101,7 +105,7 @@ func pickWinner():
 		else:
 			winner = 0
 	else:
-		if result in [1,2]:
+		if error in [1,2]:
 			winner = [-1, 1].pick_random()
 			left = randi_range(1,3)
 			right = left + winner
@@ -112,6 +116,16 @@ func pickWinner():
 		return
 	return
 
+func _on_button_continue_pressed() -> void:
+	$ButtonContinue.visible = false
+	if points == maxPoints:
+		level_up()
+	else:
+		startGame()
+
+func _on_button_restart_pressed() -> void:
+	fadeScreen.fade(1, 2)
+	get_tree().reload_current_scene()
 
 func _on_button_win_pressed() -> void:
 	if winner == -1:
@@ -121,6 +135,8 @@ func _on_button_win_pressed() -> void:
 
 func _on_button_draw_pressed() -> void:
 	if winner == 0:
+		Text.text = "Continuing..."
+		await reset()
 		startGame()
 	else:
 		lose()
@@ -134,17 +150,21 @@ func _on_button_lose_pressed() -> void:
 		
 func win():
 	points += 1
-	if points == maxPoints:
-		level_up()
-	else:
-		$SubLevelDisplay.update(points, maxPoints)
-		startGame()
+	$SubLevelDisplay.update(points, maxPoints)
+	Text.text = "Correct!\n" + findReason()
+	await reset()
+	$ButtonContinue.visible = true
 func lose():
 	points = 0
 	$SubLevelDisplay.update(points, maxPoints)
-	startGame()
+	Text.text = "Incorrect!\n" + findReason()
+	await reset()
+	$ButtonRestart.visible = true
+
 func level_up():
 	Global.level += 1
+	Text.text = "Level Up!"
+	await get_tree().create_timer(1.0).timeout
 	await fadeScreen.fade(1,2)
 	get_tree().change_scene_to_file("res://scenes/cutscene.tscn")
 
@@ -152,7 +172,7 @@ func reset() -> void:
 	changeButtons(false)
 	armL.change(0)
 	armR.change(0)
-	await swing(0, 7)
+	await swing(0, 3)
 
 func findWinner() -> bool:
 	error = 0
@@ -162,3 +182,23 @@ func findWinner() -> bool:
 		return true
 	error = randi_range(1, Global.level - 1)
 	return false
+	
+func findReason() -> String:
+	var reason:String
+	var winnerText:String
+	if error == 0:
+		reason = "fair and square."
+	elif error == 1:
+		reason = "due to the opponent shooting late."
+	elif error == 2:
+		reason = "due to the opponent changing symbol after shooting."
+	else:
+		reason = "fair and square."
+
+	if winner == 1:
+		winnerText = "Player 1 won "
+	elif winner == -1:
+		winnerText = "Player 2 won "
+	else:
+		return "There was no clear winner."
+	return winnerText + reason
