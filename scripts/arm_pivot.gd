@@ -2,11 +2,12 @@ extends Node2D
 
 @export var swing_speed = 5.0
 @export var swing_angle = 0
-
+@onready var item = $Sprite2D2
+var canSwing = true
 var swinging = false
-
+var throw = false
 func _process(delta):
-	if swinging:
+	if swinging and canSwing:
 		rotation = move_toward(
 			rotation,
 			deg_to_rad(swing_angle),
@@ -14,6 +15,13 @@ func _process(delta):
 		)
 		if is_equal_approx(rotation, deg_to_rad(swing_angle)):
 			swinging = false
+	elif throw:
+		if self.name == "LeftArmPivot":
+			item.position.x += 40
+		else:
+			item.position.x -= 40
+		if item.position.x > 3000 or item.position.x < -3000:
+			throw = false
 
 func swing_arm(angle:int, speed:float):
 	if swinging:
@@ -35,3 +43,16 @@ func change(input:int):
 			$Sprite2D2.texture = load("res://assets/Paper.png")
 		elif input == 3:
 			$Sprite2D2.texture = load("res://assets/Scissors.png")
+
+func loseItem():
+	canSwing = false
+	throw = true
+	swinging = false
+
+func reset():
+	change(0)
+	canSwing = true
+	swinging = false
+	throw = false
+	item.position.x = 0
+	await swing_arm(0,3)

@@ -15,6 +15,7 @@ var subLevelScore = [0,0]
 var rounds = 1
 var roundwinner: Array[int] = []
 var rounderror: Array[int] = []
+var forfeit = false
 func _ready() -> void:
 	armL.change(0)
 	armR.change(0)
@@ -143,7 +144,7 @@ func pickWinner():
 			if right == 4:
 				right = 1
 		else:
-			if error == 7:
+			if error == 7 or error == 10:
 				tempWinner = [-1, 1].pick_random()
 			elif error == 8:
 				tempWinner = 0
@@ -152,17 +153,23 @@ func pickWinner():
 	if Global.level < 10:
 		winner = tempWinner
 	else:
-		if tempWinner == -1:
-			subLevelScore[0] += 1
-		elif tempWinner == 1:
-			subLevelScore[1] += 1
+		if error == 10:
+			winner = tempWinner
+			roundwinner.append(tempWinner)
+			rounderror.append(error)
+			forfeit = true
+		else:
+			if tempWinner == -1:
+				subLevelScore[0] += 1
+			elif tempWinner == 1:
+				subLevelScore[1] += 1
 
-		if subLevelScore[0] == 2:
-			winner = -1
-		elif subLevelScore[1] == 2:
-			winner = 1
-		roundwinner.append(tempWinner)
-		rounderror.append(error)
+			if subLevelScore[0] == 2:
+				winner = -1
+			elif subLevelScore[1] == 2:
+				winner = 1
+			roundwinner.append(tempWinner)
+			rounderror.append(error)
 
 	return
 
@@ -212,7 +219,10 @@ func win():
 			Text.text += "Player 1 "
 		else:
 			Text.text += "Player 2 "
-		Text.text += "has won the game " + str(subLevelScore[0]) + " to " + str(subLevelScore[1])
+		if forfeit:
+			Text.text += "has won the game by forfeit."
+		else:
+			Text.text += "has won the game " + str(subLevelScore[0]) + " to " + str(subLevelScore[1])
 		for i in range(rounds):
 			Text.text += "\n Round " + str(i) + ": " + findReason(rounderror[i], roundwinner[i])
 		await fullReset()
@@ -226,8 +236,18 @@ func lose():
 	else:
 		Text.text = "Incorrect! "
 		Text.text += "The score is: " + str(subLevelScore[0]) + " to " + str(subLevelScore[1])
-		for i in range(rounds):
-			Text.text += "\n Round " + str(i) + ": " + findReason(rounderror[i], roundwinner[i])
+		for i in range(rounds-1):
+			Text.text += "\n Round " + str(i + 1) + ": " + findReason(rounderror[i], roundwinner[i])
+		if forfeit:
+			Text.text += "\n Round " + str(rounds + 1) + ": "
+			if winner == 1:
+				Text.text += "Player 1 "
+			else:
+				Text.text += "Player 2 "
+			if error == 10:
+				Text.text += "wins by forfeit due to throwing an object."
+		else:
+			Text.text += "\n Round " + str(rounds +1) + ": " + findReason(rounderror[rounds], roundwinner[rounds])
 		await fullReset()
 	$ButtonRestart.visible = true
 
@@ -243,15 +263,17 @@ func fullReset() -> void:
 	rounderror.clear()
 	roundwinner.clear()
 	subLevelScore = [0,0]
+	forfeit = false
 	await reset()
 
 func reset() -> void:
 	rounds += 1
 	error = 0
 	changeButtons(false)
-	armL.change(0)
-	armR.change(0)
-	await swing(0, 3)
+	armL.reset()
+	armR.reset()
+	while armL.swinging == true or armR.swinging == true:
+		await get_tree().process_frame
 
 func checkSwingError():
 	if error == 3 or error == 4:
@@ -262,6 +284,12 @@ func checkSwingError():
 		await get_tree().create_timer(randf_range(0.075,0.2)).timeout
 		armL.change(left)
 		armR.change(right)
+	elif error == 10:
+		await get_tree().create_timer(randf_range(0.01,0.2)).timeout
+		if roundwinner[rounds-1] == 1:
+			armL.loseItem()
+		else:
+			armR.loseItem()
 func checkEarlyShoot():
 	#if error == 8:
 	#	armL.swing_arm(7, 2)
@@ -270,13 +298,13 @@ func checkEarlyShoot():
 	pass
 
 func findWinner() -> bool:
+	error = 0
+	if Global.level < 2:
+		return true
 	if brandNew:
 		brandNew = false
 		error = Global.level-1
 		return false
-	error = 0
-	if Global.level < 2:
-		return true
 	if randi_range(1, 2) == 1:
 		return true
 	error = randi_range(1, Global.level - 1)
