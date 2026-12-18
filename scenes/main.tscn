@@ -71,21 +71,21 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="Player1Name" type="Label" parent="." unique_id=350124833]
-offset_left = 61.0
-offset_top = 726.0
-offset_right = 260.0
-offset_bottom = 847.0
+offset_left = 68.0
+offset_top = 967.0
+offset_right = 267.0
+offset_bottom = 1088.0
 theme_override_font_sizes/font_size = 40
 text = "Player 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="Player1Name2" type="Label" parent="." unique_id=177774660]
-offset_left = 1645.0
-offset_top = 738.0
-offset_right = 1844.0
-offset_bottom = 859.0
+[node name="Player2Name" type="Label" parent="." unique_id=177774660]
+offset_left = 1652.0
+offset_top = 979.0
+offset_right = 1851.0
+offset_bottom = 1100.0
 theme_override_font_sizes/font_size = 40
 text = "Player 2"
 horizontal_alignment = 1

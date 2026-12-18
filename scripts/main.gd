@@ -35,12 +35,12 @@ func startGame():
 	await prep("Paper")
 	await prep("Scissors")
 	Text.text = "SHOOT!"
-	if error == 1:
+	if error == 1 or error == 3:
 		if winner == 1:
 			armR.change(right)
 		else:
 			armL.change(left)
-	elif error == 2:
+	elif error == 2 or error == 4:
 		if winner == 1:
 			var newLeft = left + 1
 			if newLeft == 4:
@@ -56,6 +56,7 @@ func startGame():
 	else:
 		armL.change(left)
 		armR.change(right)
+	checkSwingError()
 	await swing(80, 7)
 	armL.change(left)
 	armR.change(right)
@@ -87,7 +88,8 @@ func changeGame(input:bool):
 	Text.visible = input
 	armL.visible = input
 	armR.visible = input
-	
+	$Player1Name.visible = input
+	$Player2Name.visible = input
 func changeButtons(input:bool):
 	$ButtonWin.visible = input
 	$ButtonDraw.visible = input
@@ -105,7 +107,8 @@ func pickWinner():
 		else:
 			winner = 0
 	else:
-		if error in [1,2]:
+		print(str(error))
+		if error in range(1, 5):
 			winner = [-1, 1].pick_random()
 			left = randi_range(1,3)
 			right = left - winner
@@ -115,6 +118,7 @@ func pickWinner():
 				right = 1
 		return
 	return
+
 func _on_button_menu_pressed() -> void:
 	await fadeScreen.fade(1,2)
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")
@@ -171,6 +175,12 @@ func reset() -> void:
 	armR.change(0)
 	await swing(0, 3)
 
+func checkSwingError():
+	if error == 3 or error == 4:
+		await get_tree().create_timer(0.1).timeout
+		armL.change(left)
+		armR.change(right)
+
 func findWinner() -> bool:
 	if points == 0:
 		error = Global.level-1
@@ -182,16 +192,16 @@ func findWinner() -> bool:
 		return true
 	error = randi_range(1, Global.level - 1)
 	return false
-	
+
 func findReason() -> String:
 	var reason:String
 	var winnerText:String
 	if error == 0:
 		reason = "fair and square."
-	elif error == 1:
+	elif error == 1 or error == 3:
 		reason = "due to the opponent shooting late."
-	elif error == 2:
-		reason = "due to the opponent changing symbol after shooting."
+	elif error == 2 or error == 4:
+		reason = "due to the opponent changing symbols after shooting."
 	else:
 		reason = "fair and square."
 
