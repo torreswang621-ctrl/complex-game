@@ -35,12 +35,12 @@ func startGame():
 	await prep("Paper")
 	await prep("Scissors")
 	Text.text = "SHOOT!"
-	if error == 1 or error == 3:
+	if error == 1 or error == 3 or error == 5:
 		if winner == 1:
 			armR.change(right)
 		else:
 			armL.change(left)
-	elif error == 2 or error == 4:
+	elif error == 2 or error == 4 or error == 6:
 		if winner == 1:
 			var newLeft = left + 1
 			if newLeft == 4:
@@ -108,7 +108,7 @@ func pickWinner():
 			winner = 0
 	else:
 		print(str(error))
-		if error in range(1, 5):
+		if error in range(1, 7):
 			winner = [-1, 1].pick_random()
 			left = randi_range(1,3)
 			right = left - winner
@@ -180,6 +180,10 @@ func checkSwingError():
 		await get_tree().create_timer(0.1).timeout
 		armL.change(left)
 		armR.change(right)
+	elif error == 5 or error == 6:
+		await get_tree().create_timer(randf_range(0.05,0.2)).timeout
+		armL.change(left)
+		armR.change(right)
 
 func findWinner() -> bool:
 	if points == 0:
@@ -198,9 +202,9 @@ func findReason() -> String:
 	var winnerText:String
 	if error == 0:
 		reason = "fair and square."
-	elif error == 1 or error == 3:
+	elif error == 1 or error == 3 or error == 5:
 		reason = "due to the opponent shooting late."
-	elif error == 2 or error == 4:
+	elif error == 2 or error == 4 or error == 6:
 		reason = "due to the opponent changing symbols after shooting."
 	else:
 		reason = "fair and square."

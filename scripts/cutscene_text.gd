@@ -54,11 +54,25 @@ func prepare():
 		"Now that you have learned the basics, it's time to add some complications.",
 		"If a person shoots late, they lose the point by default.",
 		"Declare the other person the winner.",
+		"Note that cheaters will always shoot a winning hand.",
 		"Good luck!"
 		]
 	elif Global.level == 3:
 		dialogue = [
 		"Now adding on, if a person changes their hand state after shooting, they lose the point as well.",
+		"Declare the other person the winner.",
+		"Note that cheaters will always shoot a winning hand.",
+		"Good luck!"
+		]
+	elif Global.level == 4:
+		dialogue = [
+		"Now cheating can occur halfway between SHOOT and stopping.",
+		"Declare the other person the winner.",
+		"Good luck!"
+		]
+	elif Global.level == 6:
+		dialogue = [
+		"Now cheating can occur anytime between SHOOT and stopping.",
 		"Declare the other person the winner.",
 		"Good luck!"
 		]
