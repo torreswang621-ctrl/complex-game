@@ -15,10 +15,10 @@ func _process(delta):
 		if is_equal_approx(rotation, deg_to_rad(swing_angle)):
 			swinging = false
 
-func swing_arm(angle:int, speed:int):
-	swing_speed = speed
+func swing_arm(angle:int, speed:float):
 	if swinging:
 		pass
+	swing_speed = speed
 	swing_angle = angle
 	swinging = true
 	while swinging == true:

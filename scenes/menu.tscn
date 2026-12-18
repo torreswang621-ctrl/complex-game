@@ -8,17 +8,25 @@ script = ExtResource("1_yqeox")
 
 [node name="Start" type="Button" parent="." unique_id=45370412]
 offset_left = 100.0
-offset_top = 800.0
+offset_top = 605.0
 offset_right = 900.0
-offset_bottom = 1000.0
+offset_bottom = 805.0
 theme_override_font_sizes/font_size = 100
 text = "Start"
 
+[node name="Rules" type="Button" parent="." unique_id=268350748]
+offset_left = 571.0
+offset_top = 831.0
+offset_right = 1371.0
+offset_bottom = 1031.0
+theme_override_font_sizes/font_size = 100
+text = "Rules"
+
 [node name="Levels" type="Button" parent="." unique_id=1383100588]
-offset_left = 1020.0
-offset_top = 800.0
-offset_right = 1820.0
-offset_bottom = 1000.0
+offset_left = 1054.0
+offset_top = 599.0
+offset_right = 1854.0
+offset_bottom = 799.0
 theme_override_font_sizes/font_size = 100
 text = "Levels"
 
@@ -31,6 +39,7 @@ horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1012728681]
+visible = false
 z_index = 4
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -39,4 +48,5 @@ color = Color(0, 0, 0, 1)
 script = ExtResource("2_vjb58")
 
 [connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Rules" to="." method="_on_rules_pressed"]
 [connection signal="pressed" from="Levels" to="." method="_on_levels_pressed"]

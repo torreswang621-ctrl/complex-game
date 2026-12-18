@@ -45,6 +45,17 @@ theme_override_font_sizes/font_size = 50
 text = "Level: 1"
 script = ExtResource("5_tefeu")
 
+[node name="Playstyle" type="Label" parent="." unique_id=391300851]
+offset_left = 365.0
+offset_top = 14.0
+offset_right = 564.0
+offset_bottom = 69.0
+theme_override_font_sizes/font_size = 40
+text = "Player 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
 [node name="SubLevelDisplay" type="Label" parent="." unique_id=1387406795]
 anchors_preset = 1
 anchor_left = 1.0
@@ -61,14 +72,18 @@ script = ExtResource("6_o6xl0")
 
 [node name="ShootText" type="Label" parent="." unique_id=1488351940]
 offset_left = 128.0
-offset_top = 64.0
+offset_top = 112.0
 offset_right = 1791.0
-offset_bottom = 517.0
+offset_bottom = 602.0
 theme_override_font_sizes/font_size = 100
 text = "Rock"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+text_overrun_behavior = 5
+resize_font_to_fit = true
+minimum_font_size = 30
+maximum_font_size = 200
 
 [node name="Player1Name" type="Label" parent="." unique_id=350124833]
 offset_left = 68.0
@@ -99,6 +114,14 @@ offset_right = 1127.0
 offset_bottom = 89.0
 theme_override_font_sizes/font_size = 50
 text = "Menu"
+
+[node name="ButtonRules" type="Button" parent="." unique_id=1716858758]
+offset_left = 1279.0
+offset_top = 12.0
+offset_right = 1627.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 50
+text = "Rules"
 
 [node name="ButtonStart" type="Button" parent="." unique_id=62018078]
 offset_left = 685.0
@@ -138,7 +161,7 @@ offset_top = 858.0
 offset_right = 1221.0
 offset_bottom = 994.0
 theme_override_font_sizes/font_size = 50
-text = "Play Again"
+text = "Continue Match"
 
 [node name="ButtonLose" type="Button" parent="." unique_id=1257253174]
 offset_left = 1261.0
@@ -157,6 +180,7 @@ color = Color(0, 0, 0, 1)
 script = ExtResource("7_o6xl0")
 
 [connection signal="pressed" from="ButtonMenu" to="." method="_on_button_menu_pressed"]
+[connection signal="pressed" from="ButtonRules" to="." method="_on_button_rules_pressed"]
 [connection signal="pressed" from="ButtonStart" to="." method="_on_start"]
 [connection signal="pressed" from="ButtonRestart" to="." method="_on_button_restart_pressed"]
 [connection signal="pressed" from="ButtonContinue" to="." method="_on_button_continue_pressed"]

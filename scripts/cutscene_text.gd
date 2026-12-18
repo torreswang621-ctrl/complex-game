@@ -45,7 +45,7 @@ func prepare():
 		"Welcome to this growing game. (Press space or click to continue)",
 		"To start, we have rock paper scissors.",
 		"Click declare winner when a person has won the round.",
-		"In the event of a tie, click play again to determine the winner.",
+		"In the event of a tie, click continue match to determine the winner.",
 		"If you didn't know, paper beats rock, scissors beats paper, and rock beats scissors.",
 		"Good luck!"
 		]
@@ -54,12 +54,12 @@ func prepare():
 		"Now that you have learned the basics, it's time to add some complications.",
 		"If a person shoots late, they lose the point by default.",
 		"Declare the other person the winner.",
-		"Note that cheaters will always shoot a winning hand.",
+		"Note that cheaters will always show a winning hand.",
 		"Good luck!"
 		]
 	elif Global.level == 3:
 		dialogue = [
-		"Now adding on, if a person changes their hand state after shooting, they lose the point as well.",
+		"Now adding on, if a person changes their choice after shooting, they lose the point as well.",
 		"Declare the other person the winner.",
 		"Note that cheaters will always shoot a winning hand.",
 		"Good luck!"
@@ -75,6 +75,22 @@ func prepare():
 		"Now cheating can occur anytime between SHOOT and stopping.",
 		"Declare the other person the winner.",
 		"Good luck!"
+		]
+	elif Global.level == 8:
+		dialogue = [
+		"New rule: If a player shoots late, that is also considered cheating."
+		]
+	elif Global.level == 9:
+		dialogue = [
+		"New rule: If a player shoots early, the round is invalidated.",
+		"An invalidated round does not have a result. Just click continue match."
+		]
+	elif Global.level == 10:
+		dialogue = [
+		"Every 10 levels, there will be a major rule change.",
+		"New rule: Best of three. From now on all games will be best of three. Only declare a winner once a player has won two of the three rounds.",
+		"Any of the forfeits previously mentions are round forfeits, where the player loses the round but not the game.",
+		"Unless there is a winner press continue match."
 		]
 	else:
 		get_tree().change_scene_to_file("res://scenes/main.tscn")

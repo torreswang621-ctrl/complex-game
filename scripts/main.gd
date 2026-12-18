@@ -3,25 +3,36 @@ extends Node2D
 @onready var armR = $RightArmPivot
 @onready var Text = $ShootText
 @onready var fadeScreen = $ColorRect
+const RULES_SCENE = preload("res://scenes/rules.tscn")
 var left = 0
 var right = 0
 var winner = 0
 var points = 0
 var error = 0
 var maxPoints:int
+var brandNew = true
+var subLevelScore = [0,0]
+var rounds = 1
+var roundwinner: Array[int] = []
+var rounderror: Array[int] = []
 func _ready() -> void:
 	armL.change(0)
 	armR.change(0)
 	$ButtonRestart.visible = false
 	$ButtonContinue.visible = false
-	if Global.level < 10:
-		maxPoints = 3
-	else:
-		maxPoints = 4
+	maxPoints = 3
+	#if Global.level < 10:
+	#	maxPoints = 3
+	#else:
+	#	maxPoints = 4
 	$SubLevelDisplay.update(points, maxPoints)
 	changeGame(false)
 	changeButtons(false)
 	$ButtonStart.visible = true
+	if Global.level < 10:
+		$Playstyle.text = "Best of 1"
+	else:
+		$Playstyle.text = "Best of 3"
 	await fadeScreen.fade(0,2)
 
 func _on_start() -> void:
@@ -33,6 +44,7 @@ func startGame():
 	changeGame(true)
 	await prep("Rock")
 	await prep("Paper")
+	checkEarlyShoot()
 	await prep("Scissors")
 	Text.text = "SHOOT!"
 	if error == 1 or error == 3 or error == 5:
@@ -69,9 +81,23 @@ func startGame():
 func _process(_delta: float) -> void:
 	pass
 
-func swing(input:int, speed:int):
-	armL.swing_arm(input, speed)
-	await armR.swing_arm(-input, speed)
+func swing(input:int, speed:float):
+	if error == 7:
+		if winner == -1:
+			armL.swing_arm(input, speed)
+			await armR.swing_arm(-input, speed * randf_range(0.5, 0.85))
+		else:
+			armR.swing_arm(-input, speed)
+			await armL.swing_arm(input, speed * randf_range(0.5, 0.85))
+	elif error == 8:
+		armL.swing_arm(input, speed *  randf_range(1.8, 4))
+		await armR.swing_arm(-input, speed)
+	elif error == 9:
+		armR.swing_arm(-input, speed *  randf_range(1.8, 4))
+		await armL.swing_arm(input, speed)
+	else:
+		armL.swing_arm(input, speed)
+		await armR.swing_arm(-input, speed)
 
 func swingBack(input:int, speed:int):
 	armL.swing_arm(input, speed)
@@ -97,28 +123,53 @@ func changeButtons(input:bool):
 
 func pickWinner():
 	var result = findWinner()
+	var tempWinner:int
 	if result == true:
 		left = randi_range(1,3)
 		right = randi_range(1,3)
 		if left - right == 1 or left - right == -2:
-			winner = -1
+			tempWinner = -1
 		elif right - left == 1 or right - left == -2:
-			winner = 1
+			tempWinner = 1
 		else:
-			winner = 0
+			tempWinner = 0
 	else:
-		print(str(error))
 		if error in range(1, 7):
-			winner = [-1, 1].pick_random()
+			tempWinner = [-1, 1].pick_random()
 			left = randi_range(1,3)
-			right = left - winner
+			right = left - tempWinner
 			if right == 0:
 				right = 3
 			if right == 4:
 				right = 1
-		return
+		else:
+			if error == 7:
+				tempWinner = [-1, 1].pick_random()
+			elif error == 8:
+				tempWinner = 0
+			left = randi_range(1,3)
+			right = randi_range(1,3)
+	if Global.level < 10:
+		winner = tempWinner
+	else:
+		if tempWinner == -1:
+			subLevelScore[0] += 1
+		elif tempWinner == 1:
+			subLevelScore[1] += 1
+
+		if subLevelScore[0] == 2:
+			winner = -1
+		elif subLevelScore[1] == 2:
+			winner = 1
+		roundwinner.append(tempWinner)
+		rounderror.append(error)
+
 	return
 
+func _on_button_rules_pressed() -> void:
+	var rules = RULES_SCENE.instantiate()
+	add_child(rules)
+	rules.setupRules(Global.level)
 func _on_button_menu_pressed() -> void:
 	await fadeScreen.fade(1,2)
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")
@@ -152,14 +203,32 @@ func _on_button_lose_pressed() -> void:
 func win():
 	points += 1
 	$SubLevelDisplay.update(points, maxPoints)
-	Text.text = "Correct!\n" + findReason()
-	await reset()
+	if Global.level < 10:
+		Text.text = "Correct!\n" + findReason(error, winner)
+		await reset()
+	else:
+		Text.text = "Correct! "
+		if winner == -1:
+			Text.text += "Player 1 "
+		else:
+			Text.text += "Player 2 "
+		Text.text += "has won the game " + str(subLevelScore[0]) + " to " + str(subLevelScore[1])
+		for i in range(rounds):
+			Text.text += "\n Round " + str(i) + ": " + findReason(rounderror[i], roundwinner[i])
+		await fullReset()
 	$ButtonContinue.visible = true
 func lose():
 	points = 0
 	$SubLevelDisplay.update(points, maxPoints)
-	Text.text = "Incorrect!\n" + findReason()
-	await reset()
+	if Global.level < 10:
+		Text.text = "Incorrect!\n" + findReason(error, winner)
+		await reset()
+	else:
+		Text.text = "Incorrect! "
+		Text.text += "The score is: " + str(subLevelScore[0]) + " to " + str(subLevelScore[1])
+		for i in range(rounds):
+			Text.text += "\n Round " + str(i) + ": " + findReason(rounderror[i], roundwinner[i])
+		await fullReset()
 	$ButtonRestart.visible = true
 
 func level_up():
@@ -169,7 +238,16 @@ func level_up():
 	await fadeScreen.fade(1,2)
 	get_tree().change_scene_to_file("res://scenes/cutscene.tscn")
 
+func fullReset() -> void:
+	rounds = 0
+	rounderror.clear()
+	roundwinner.clear()
+	subLevelScore = [0,0]
+	await reset()
+
 func reset() -> void:
+	rounds += 1
+	error = 0
 	changeButtons(false)
 	armL.change(0)
 	armR.change(0)
@@ -181,12 +259,19 @@ func checkSwingError():
 		armL.change(left)
 		armR.change(right)
 	elif error == 5 or error == 6:
-		await get_tree().create_timer(randf_range(0.05,0.2)).timeout
+		await get_tree().create_timer(randf_range(0.075,0.2)).timeout
 		armL.change(left)
 		armR.change(right)
+func checkEarlyShoot():
+	#if error == 8:
+	#	armL.swing_arm(7, 2)
+	#elif error == 9:
+	#	armR.swing_arm(-7, 2)
+	pass
 
 func findWinner() -> bool:
-	if points == 0:
+	if brandNew:
+		brandNew = false
 		error = Global.level-1
 		return false
 	error = 0
@@ -197,22 +282,30 @@ func findWinner() -> bool:
 	error = randi_range(1, Global.level - 1)
 	return false
 
-func findReason() -> String:
+func findReason(inputError, inputWinner) -> String:
 	var reason:String
 	var winnerText:String
-	if error == 0:
+	if inputError == 0:
 		reason = "fair and square."
-	elif error == 1 or error == 3 or error == 5:
+	elif inputError == 1 or inputError == 3 or inputError == 5:
 		reason = "due to the opponent shooting late."
-	elif error == 2 or error == 4 or error == 6:
+	elif inputError == 2 or inputError == 4 or inputError == 6:
 		reason = "due to the opponent changing symbols after shooting."
+	elif inputError == 7:
+		reason = "due to the opponent shooting slowly."
+	elif inputError == 8:
+		reason = "due to player 1 shooting too fast."
+	elif inputError == 9:
+		reason = "due to player 2 shooting too fast."
 	else:
 		reason = "fair and square."
 
-	if winner == 1:
+	if inputWinner == 1:
 		winnerText = "Player 2 won "
-	elif winner == -1:
+	elif inputWinner == -1:
 		winnerText = "Player 1 won "
+	elif inputError != 0:
+		winnerText = "The game is invalid "
 	else:
 		return "There was no clear winner."
 	return winnerText + reason
