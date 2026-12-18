@@ -6,6 +6,11 @@ extends Node2D
 var canSwing = true
 var swinging = false
 var throw = false
+func _ready():
+	if self.name == "LeftArmPivot":
+		$Sprite2D.flip_h = false
+	else:
+		$Sprite2D.flip_h = true
 func _process(delta):
 	if swinging and canSwing:
 		rotation = move_toward(
@@ -49,7 +54,14 @@ func loseItem():
 	throw = true
 	swinging = false
 
+func breakArm():
+	canSwing = false
+	swinging = false
+	throw = true
+	$Sprite2D.texture = load("res://assets/ArmBroken.png")
+
 func reset():
+	$Sprite2D.texture = load("res://icon.svg")
 	change(0)
 	canSwing = true
 	swinging = false

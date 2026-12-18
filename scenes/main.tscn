@@ -4,7 +4,9 @@
 [ext_resource type="Script" uid="uid://cqim21rw75f4t" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="Texture2D" uid="uid://db1ggocsi2aid" path="res://icon.svg" id="2_sugp2"]
 [ext_resource type="Texture2D" uid="uid://dlyvluuwatw8x" path="res://assets/Rock.png" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://bnfx82j2nwi8d" path="res://assets/Knife.png" id="5_85g3d"]
 [ext_resource type="Script" uid="uid://cuc5hp6kke42o" path="res://scripts/level_display.gd" id="5_tefeu"]
+[ext_resource type="Script" uid="uid://c5cq6db7fuls1" path="res://scenes/knife.gd" id="6_choun"]
 [ext_resource type="Script" uid="uid://dkooa4psc4clh" path="res://scripts/sub_level_display.gd" id="6_o6xl0"]
 [ext_resource type="Script" uid="uid://xtpf3olkgm0v" path="res://scripts/fade.gd" id="7_o6xl0"]
 
@@ -36,6 +38,13 @@ texture = ExtResource("2_sugp2")
 [node name="Sprite2D2" type="Sprite2D" parent="RightArmPivot" unique_id=203672292]
 position = Vector2(0, -675)
 texture = ExtResource("4_jyhfs")
+
+[node name="Knife" type="Sprite2D" parent="." unique_id=1331059540]
+position = Vector2(1920, 0)
+texture = ExtResource("5_85g3d")
+centered = false
+offset = Vector2(-64, -128)
+script = ExtResource("6_choun")
 
 [node name="LevelDisplay" type="Label" parent="." unique_id=1006932121]
 offset_left = 3.0

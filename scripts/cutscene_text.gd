@@ -89,8 +89,18 @@ func prepare():
 		dialogue = [
 		"Every 10 levels, there will be a major rule change.",
 		"New rule: Best of three. From now on all games will be best of three. Only declare a winner once a player has won two of the three rounds.",
-		"Any of the forfeits previously mentions are round forfeits, where the player loses the round but not the game.",
+		"The previously mentioned invalidations are just round invalidations as well.",
 		"Unless there is a winner press continue match."
+		]
+	elif Global.level == 11:
+		dialogue = [
+		"New Rule: If a player lets go of their chosen object, it will be considered a game forfeit.",
+		"No matter the score, immediately declare the other player as the winner."
+		]
+	elif Global.level == 12:
+		dialogue = [
+		"New Rule: If a player breaks their arm during a round, it will result in a game invalidation.",
+		"The score will be reset to 0 to 0 and the game will continue from the start."
 		]
 	else:
 		get_tree().change_scene_to_file("res://scenes/main.tscn")

@@ -14,7 +14,6 @@ func _input(event):
 	if event.is_action_pressed("proceed"):
 		dialogue.next_line()
 
-
 func setup_bg():
 	bg.visible = true
 	bg.texture = load("res://assets/Cutscenes/Cutscene" + str(Global.level) + ".png")
