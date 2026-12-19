@@ -40,8 +40,10 @@ func setupRules(input:int):
 	if input >= 11:
 		text.text += "\n\nGame Penalties will occur if..."
 		text.text += "\n1. a player lets go of their chosen object."
-	if input >= 13:
+	if input == 13:
 		text.text += "\n2. a player intentionally injures the opposing player with a knife."
+	elif input >= 14:
+		text.text += "\n2. a player intentionally injures the opposing player for any reason."
 	if input >= 10:
 		text.text += "\n\nRound Invalidations will occur if..."
 	elif input >=9:

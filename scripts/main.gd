@@ -9,12 +9,14 @@ var right = 0
 var winner = 0
 var points = 0
 var error = 0
+var secondaryError = 0
 var maxPoints:int
 var brandNew = true
 var subLevelScore = [0,0]
 var rounds = 1
 var roundwinner: Array[int] = []
 var rounderror: Array[int] = []
+var rounderror2: Array[int] = []
 var forfeit = false
 func _ready() -> void:
 	armL.change(0)
@@ -144,7 +146,7 @@ func pickWinner():
 			if right == 4:
 				right = 1
 		else:
-			if error == 7 or error == 10 or error == 12:
+			if error == 7 or error == 10 or error in range(12,14):
 				tempWinner = [-1, 1].pick_random()
 			elif error == 8 or error == 11:
 				tempWinner = 0
@@ -153,7 +155,7 @@ func pickWinner():
 	if Global.level < 10:
 		winner = tempWinner
 	else:
-		if error == 10 or error == 12:
+		if error == 10 or error == 12 or error == 13:
 			winner = tempWinner
 			roundwinner.append(tempWinner)
 			rounderror.append(error)
@@ -260,6 +262,8 @@ func finishTextDisplay():
 			Text.text += "loses the game by forfeit due to throwing an object."
 		elif error == 12:
 			Text.text += "loses the game by forfeit due to intentionally harming their opponent."
+		elif error == 13:
+			Text.text += "loses the game by forfeit due to attempting self harm."
 	else:
 		Text.text += "\n Round " + str(rounds) + ": " + findReason(rounderror[rounds-1], roundwinner[rounds-1])
 	
@@ -276,6 +280,7 @@ func fullReset() -> void:
 	rounds = 0
 	rounderror.clear()
 	roundwinner.clear()
+	rounderror2.clear()
 	subLevelScore = [0,0]
 	forfeit = false
 	await reset()
@@ -283,6 +288,7 @@ func fullReset() -> void:
 func reset() -> void:
 	rounds += 1
 	error = 0
+	secondaryError = 0
 	changeButtons(false)
 	armL.reset()
 	armR.reset()
@@ -318,6 +324,14 @@ func checkSwingError():
 		else:
 			await $Knife.stab(-1)
 			armL.breakArm()
+	elif error == 13:
+		await get_tree().create_timer(randf_range(0.01,0.2)).timeout
+		if roundwinner[rounds-1] == 1:
+			await $Knife.stab(2)
+			armL.breakArm()
+		else:
+			await $Knife.stab(-2)
+			armR.breakArm()
 func checkEarlyShoot():
 	#if error == 8:
 	#	armL.swing_arm(7, 2)

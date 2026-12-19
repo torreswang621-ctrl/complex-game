@@ -102,6 +102,16 @@ func prepare():
 		"New Rule: If a player breaks their arm during a round, it will result in a game invalidation.",
 		"The score will be reset to 0 to 0 and the game will continue from the start."
 		]
+	elif Global.level == 13:
+		dialogue = [
+		"New Rule: If a player causes injury to the opponent in any way, that is a game penalty for that person.",
+		"This will include any form of injury.",
+		"You will see an expample shortly."
+		]
+	elif Global.level == 14:
+		dialogue = [
+		"New Rule: If a player causes injury to theirselves, it is considered a forfeit."
+		]
 	else:
 		get_tree().change_scene_to_file("res://scenes/main.tscn")
 		return
